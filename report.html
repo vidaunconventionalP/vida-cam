@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Turnover Report · VIDA Unconventional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#f3f6fb;--ink:#0d1b2e;--mute:#55657c;--line:#dbe3ee;--navy:#0d2240;--blue:#1f5fd8;--green:#0f7f4e;--amber:#9a5d00;--red:#c0292c;--abg:#fff1d9;--rbg:#fdeaea;--gbg:#e1f5ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:28px;font-weight:800;margin-bottom:14px}
+h3{font-size:21px;font-weight:800}
+small{display:block;color:var(--mute);font-size:15px}
+a{color:var(--blue);font-weight:600}
+.top{background:var(--navy);color:#fff;border-radius:0 0 28px 28px}
+.brand{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-weight:600;color:#b9c8e2;font-size:16px}
+.brand b{color:#fff;font-size:18px}
+.top h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;margin:14px 0 10px;max-width:30ch}
+.meta{font-size:18px;color:#d6e0f0}
+.row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;background:#fff;color:var(--navy);font:800 17px Inter,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #4a6390}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.tile{background:#16305a;border-radius:18px;padding:14px 16px}
+.tile .k{font-size:15px;color:#b9c8e2;font-weight:600}
+.tile .v{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;color:#fff}
+.tile .s{font-size:14px;color:#d6e0f0}
+.tile.g .v{color:#6ee2a8}.tile.r{background:#5a1d27}.tile.r .v{color:#ff9d9d}.tile.a .v{color:#ffcc6e}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.grid2.wide{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.prob{background:var(--rbg);border-color:transparent;margin-bottom:14px}
+.okc{background:var(--gbg);border-color:transparent}
+.kick{font-size:15px;font-weight:800;color:var(--red);margin-bottom:6px}
+.hero{position:relative;border-radius:16px;overflow:hidden;margin:12px 0;background:#0002}
+.hero img{width:100%;max-height:420px;object-fit:contain;display:block;background:#0d1b2e}
+.pth{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}.pth a{color:var(--ink);text-decoration:none;font-size:14px}.pth img,.pth span{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#0002;margin-bottom:4px}.pth small{font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600;white-space:nowrap}
+ol.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.todo li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}
+ol.todo .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:19px;background:var(--navy);color:#fff}
+ol.todo .r .num{background:var(--red)}
+.strip{display:flex;height:46px;border-radius:14px;overflow:hidden;margin:6px 0 12px;background:var(--line)}
+.strip span{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden}
+.legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.legend div{font-size:15px}.legend b{display:block;font-size:17px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.room{margin-top:18px;break-inside:avoid}.room h3{margin-bottom:10px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.pr{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;break-inside:avoid}
+.pr.one{grid-template-columns:1fr}
+.ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#dfe6ef;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pr.one .ph{aspect-ratio:8/3}
+.ph .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-weight:600;font-size:15px}
+.tg{position:absolute;left:6px;top:6px;background:#0d2240e6;color:#fff;font-size:13px;font-weight:800;padding:3px 8px;border-radius:8px}
+.tg.a{background:#0f7f4ee6}
+.pr figcaption{grid-column:1/-1;padding:4px 4px 2px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pr figcaption span{color:var(--mute);font-size:15px;white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;break-inside:avoid}
+.gal figcaption{font-size:15px;padding:6px 4px 0}
+ul.hc{list-style:none;margin:0;padding:0}
+ul.hc li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+ul.hc li:first-child{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--green)}
+.hv{font-weight:800;color:var(--green);font-size:16px}
+ul.hc li.bad .dot{background:var(--red)}ul.hc li.bad .hv{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:6px 8px}
+td{padding:8px;border-top:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;white-space:nowrap;font-weight:800}
+.si{display:flex;gap:10px;align-items:center}
+.st{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;display:block;background:var(--line)}
+.lv{display:inline-block;font-weight:800;font-size:14px;border-radius:999px;padding:4px 10px}
+.lv.low{background:var(--abg);color:var(--amber)}.lv.out{background:var(--rbg);color:var(--red)}
+.tot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-weight:800;font-size:19px}
+.fl{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;margin:10px 0}
+ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:16px}
+ul.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.ck{width:22px;height:22px;border-radius:7px;background:var(--green);position:relative}
+.ck::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ck.no{background:var(--line)}.ck.no::after{display:none}
+blockquote{margin:10px 0 0;font-size:18px;line-height:1.5;border-left:4px solid var(--navy);padding-left:14px}
+.path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.path .chip{background:var(--card);border:1px solid var(--line)}
+.msg{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
+.msg h1{font-size:30px;margin-bottom:8px}
+.spin{width:44px;height:44px;border:5px solid var(--line);border-top-color:var(--navy);border-radius:50%;margin:0 auto 18px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:900px){.grid2,.grid2.wide,.grid3{grid-template-columns:minmax(0,1fr)}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}h2{font-size:24px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
+@media print{@page{margin:10mm}body{font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.noprint{display:none!important}.top{border-radius:16px}.band{padding:10px 0}.tiles{grid-template-columns:repeat(4,1fr)}.grid2,.grid2.wide{grid-template-columns:1.35fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.pairs{grid-template-columns:repeat(3,1fr)}.card,.pr,.room h3,ol.todo li,.gal figure{break-inside:avoid}h2{font-size:22px}.top h1{font-size:30px}}
+</style></head><body>
+<div id="app"><div class="msg"><div><div class="spin"></div><h1>Loading the turnover report…</h1><small>Gathering the photos. This takes about 10 seconds.</small></div></div></div>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbxRXTSPlCIocOAlALSiv9TdYprFE08I5hF9dcWR78ETfFYkBy2d_bwqqgYhwvCHksPT7w/exec';
+const TZ='Pacific/Honolulu';
+const app=document.getElementById('app');
+const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tm=v=>{const d=v?new Date(v):null;return d&&!isNaN(d)?d.toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}):''};
+const ms=v=>{const d=new Date(v).getTime();return isNaN(d)?NaN:d};
+const dur=m=>m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min';
+const span=(a,b)=>{const x=ms(a),y=ms(b);return isNaN(x)||isNaN(y)||y<x?null:Math.max(1,Math.round((y-x)/60000))};
+const money=n=>'$'+Number(n||0).toFixed(2);
+const fail=(t,m)=>{app.innerHTML='<div class="msg"><div><h1>'+e(t)+'</h1><small>'+e(m)+'</small></div></div>'};
+
+const pic=(it,tag,cls)=>'<a class="ph" '+(it&&it.url?'href="'+e(it.url)+'" target="_blank" rel="noopener"':'')+'>'+(it&&it.img?'<img src="'+e(it.img)+'" alt="'+e(tag)+' photo">':'<span class="none">'+(it?'Open photo':'No photo')+'</span>')+'<span class="tg'+(cls||'')+'">'+e(tag)+'</span></a>';
+
+function render(d){
+  const shots=d.shots||[],B=shots.filter(s=>!s.afterOnly),A=shots;
+  const bDone=B.filter(s=>s.before).length,aDone=A.filter(s=>s.after).length;
+  const range=list=>{const t=list.filter(Boolean).map(x=>x.at).filter(Boolean).sort();return t.length?{first:t[0],last:t[t.length-1]}:null};
+  const tB=(d.times&&d.times.Before)||range(B.map(s=>s.before)),tA=(d.times&&d.times.After)||range(A.map(s=>s.after));
+  const start=d.started||(tB&&tB.first)||'',fin=d.finished||'';
+  const onSite=span(start,fin);
+  const probs=d.problems||[],checks=d.checks||[],bad=checks.filter(c=>!c.ok),sup=d.supplies||{items:[]};
+  const need=(sup.items||[]).filter(i=>i.level!=='ok'),low=need.filter(i=>i.level==='low').length,out=need.length-low;
+  const cost=need.reduce((a,i)=>a+(i.price||0),0);
+  const found=d.found||[],extras=d.extras||[],floorDone=(d.floorPhotos||[]).length>0;
+  const attn=probs.length+bad.length;
+  const who=d.who||'the cleaner';
+  const title=attn?'Cleaned. '+attn+(attn===1?' item needs':' items need')+' your attention.':(bDone===B.length&&aDone===A.length?'Ready for the next guest.':'Turnover in progress.');
+  document.title=d.date+' Turnover Report · '+d.property;
+  const h=[];
+
+  h.push('<header class="top band"><div class="in"><div class="brand"><span><b>VIDA Unconventional</b> · '+e(d.property)+'</span><span>Turnover report'+(fin?' · finished '+e(tm(fin))+' HST':'')+'</span></div>'+
+    '<h1>'+e(title)+'</h1><div class="meta">'+e(d.day)+' · Cleaned by '+e(d.who||'—')+(start&&fin?' · '+e(tm(start))+' to '+e(tm(fin))+' HST':'')+'</div>'+
+    '<div class="row noprint"><a class="btn" href="'+e(d.folder)+'" target="_blank" rel="noopener">Open all '+e(d.photoCount)+' photos in Google Drive</a><button class="btn ghost" id="pdf">Save as PDF</button></div>'+
+    '<div class="tiles">'+
+    tile(bDone===B.length?'g':'a','Before photos',bDone+' / '+B.length,tB?tm(tB.first)+' to '+tm(tB.last):'')+
+    tile(aDone===A.length?'g':'a','After photos',aDone+' / '+A.length,tA?tm(tA.first)+' to '+tm(tA.last):'')+
+    tile(probs.length?'r':'g','Problems',String(probs.length),probs.length?(probs[0].note||'See below'):'None reported')+
+    tile(!checks.length?'':bad.length?'a':'g','Home check',checks.length?(checks.length-bad.length)+' of '+checks.length+' OK':'Not recorded',bad.length?bad[0].label:'')+
+    tile(!sup.checked?'':need.length?'a':'g','Supplies',!sup.checked?'Not checked':need.length?[low?low+' low':'',out?out+' out':''].filter(Boolean).join(' · '):'All OK',cost?'About '+money(cost)+' to restock':'')+
+    tile('','Extra photos',String(extras.length),extras.length?extras.filter(x=>x.phase==='Before').length+' before, '+extras.filter(x=>x.phase==='After').length+' after':'')+
+    tile('','Guest left',found.length?found.length+(found.length===1?' item':' items'):'Nothing',found.length?found[0].note:'')+
+    tile('','Time on site',onSite?dur(onSite):'—',floorDone?'Floor cleaner serviced':'Floor cleaner not done')+
+    '</div></div></header>');
+
+  // Problems + to-do
+  const todo=[];
+  probs.forEach(p=>todo.push(['r','Look at the problem photo',(p.note||'No note')+' · '+p.time]));
+  bad.forEach(c=>todo.push(['r','Home check problem',c.label]));
+  if(need.length)todo.push(['','Restock '+need.length+(need.length===1?' supply':' supplies'),need.map(i=>i.name).join(', ')+(cost?'. About '+money(cost)+'.':'')]);
+  found.forEach(f=>todo.push(['','Message the guest about an item',f.note||'See the photo']));
+  if(!floorDone)todo.push(['','Robot vacuum care was not done','Ask the cleaner to empty and clean it next time.']);
+  const p0=probs[0];
+  const left=p0?'<article class="card prob"><div class="kick">'+(probs.length>1?'Problem 1 of '+probs.length:'Problem reported')+'</div><h2>'+e(p0.note||'Problem photo (no note)')+'</h2>'+
+      '<a class="hero" href="'+e(p0.url)+'" target="_blank" rel="noopener">'+(p0.img?'<img src="'+e(p0.img)+'" alt="Problem photo">':'')+'</a>'+
+      '<div class="chips"><span class="chip">'+e(p0.time)+' HST</span><span class="chip">By '+e(who)+'</span><span class="chip">Original file saved</span><span class="chip">Time and place stamped</span></div>'+
+      (probs.length>1?'<div class="kick" style="margin-top:16px">Other problem photos</div><div class="pth">'+probs.slice(1).map((p,i)=>'<a href="'+e(p.url)+'" target="_blank" rel="noopener">'+(p.img?'<img src="'+e(p.img)+'" alt="Problem photo">':'<span></span>')+'<b>'+(i+2)+'. '+e(p.note||'No note')+'</b><small>'+e(p.time)+' HST</small></a>').join('')+'</div>':'')+'</article>'
+    :'<article class="card okc"><div class="kick" style="color:var(--green)">No problems reported</div><h2>Nothing damaged or broken was reported.</h2><small>The cleaner can report problems any time with the "Report a problem" button.</small></article>';
+  h.push('<section class="band"><div class="in grid2"><div>'+left+'</div><div><h2>Do these now</h2>'+
+    (todo.length?'<ol class="todo">'+todo.map((t,i)=>'<li class="'+t[0]+'"><span class="num">'+(i+1)+'</span><div><b>'+e(t[1])+'</b><small>'+e(t[2])+'</small></div></li>').join('')+'</ol>'
+      :'<div class="card okc"><b>Nothing to do. The house is ready.</b></div>')+'</div></div></section>');
+
+  // Time strip
+  if(start&&fin&&tB&&tA&&onSite){
+    const segs=[['Before photos','#1f5fd8',tB.first,tB.last],['Cleaning','#0d2240',tB.last,tA.first],['After photos','#0f7f4e',tA.first,tA.last],['Home check and supplies','#9a5d00',tA.last,fin]]
+      .map(s=>{const m=span(s[2],s[3]);return m==null?null:s.concat([m])}).filter(Boolean);
+    const tot=segs.reduce((a,s)=>a+s[4],0)||1;
+    h.push('<section class="band" style="padding-top:0"><div class="in card"><h2>How the '+e(dur(onSite))+' was spent</h2><div class="strip" role="img" aria-label="Time on site">'+
+      segs.map(s=>'<span style="width:'+(s[4]/tot*100).toFixed(1)+'%;background:'+s[1]+'" title="'+e(s[0])+'">'+(s[4]/tot>0.3?e(s[0])+' · '+e(dur(s[4])):'')+'</span>').join('')+'</div>'+
+      '<div class="legend"><div><b>'+e(tm(start))+'</b>Arrived</div>'+segs.map(s=>'<div><span class="sw" style="background:'+s[1]+'"></span><b>'+e(dur(s[4]))+'</b>'+e(s[0])+'</div>').join('')+'</div></div></section>');
+  }
+
+  // Room by room
+  const rooms=[];shots.forEach(s=>{const r=rooms[rooms.length-1];if(r&&r.room===s.room)r.list.push(s);else rooms.push({room:s.room,list:[s]})});
+  h.push('<section class="band" style="padding-top:0"><div class="in"><h2>Room by room</h2><small>Each pair shows the before photo (left) and the after photo (right) with the time each was taken. Tap a photo to open the full size.</small>'+
+    rooms.map(r=>'<section class="room"><h3>'+e(r.room)+'</h3><div class="pairs">'+r.list.map(s=>s.afterOnly
+      ?'<figure class="pr one">'+pic(s.after,'After',' a')+'<figcaption><b>'+e(s.label)+'</b><span>After only · '+e(s.after?s.after.time:'missing')+'</span></figcaption></figure>'
+      :'<figure class="pr">'+pic(s.before,'Before','')+pic(s.after,'After',' a')+'<figcaption><b>'+e(s.label)+'</b><span>'+e(s.before?s.before.time:'missing')+' · '+e(s.after?s.after.time:'missing')+'</span></figcaption></figure>').join('')+'</div></section>').join('')+
+    '</div></section>');
+
+  if(extras.length)h.push('<section class="band" style="padding-top:0"><div class="in"><h2>Extra photos</h2><div class="gal">'+extras.map(x=>'<figure>'+pic(x,x.phase==='After'?'After':'Before',x.phase==='After'?' a':'')+'<figcaption><b>'+e(x.room||'Extra')+'</b> · '+e(x.time)+(x.note?'<small>'+e(x.note)+'</small>':'')+'</figcaption></figure>').join('')+'</div></div></section>');
+
+  // Supplies + home check
+  const okNames=(sup.items||[]).filter(i=>i.level==='ok').map(i=>i.name);
+  const supHtml=!sup.checked?'<p>Supplies were not checked this time.</p>':!need.length?'<p><b>Everything is stocked.</b></p>':
+    '<table class="stack"><thead><tr><th>Item</th><th>Level</th><th>Counts as low when</th><th>Where · last price</th><th>Photo</th></tr></thead><tbody>'+need.map(i=>
+      '<tr><td><div class="si">'+(i.photo&&i.photo.img?'<img class="st" src="'+e(i.photo.img)+'" alt="">':'<span class="st"></span>')+'<div><b>'+e(i.name)+'</b><small>'+e(i.detail)+'</small></div></div></td>'+
+      '<td><span class="lv '+e(i.level)+'">'+(i.level==='out'?'Out':'Low')+'</span></td><td>'+e(String(i.low||'').replace(/^Low = /,''))+'</td>'+
+      '<td class="n">'+e(i.store||'Any store')+' · '+(i.price?money(i.price):'price not set')+'</td><td style="white-space:nowrap">'+(i.photo?'<a href="'+e(i.photo.url)+'" target="_blank" rel="noopener">See photo</a>':'')+'</td></tr>').join('')+'</tbody></table>'+
+    '<div class="tot"><span>Estimated restock</span><span>'+(cost?money(cost):'—')+(need.some(i=>!i.price)?' + items without a price':'')+'</span></div>';
+  h.push('<section class="band" style="padding-top:0"><div class="in grid2 wide"><div class="card"><h2>Supplies to buy</h2>'+supHtml+
+    (sup.other?'<p><b>Also needed:</b> '+e(sup.other)+'</p>':'')+(sup.checked&&okNames.length?'<small style="margin-top:8px">Marked OK: '+e(okNames.join(', '))+'.</small>':'')+'</div>'+
+    '<div class="card"><h2>Home check</h2>'+(checks.length?'<ul class="hc">'+checks.map(c=>'<li class="'+(c.ok?'':'bad')+'"><span class="dot"></span><div><b>'+e(c.label)+'</b></div><span class="hv">'+(c.ok?'OK':'Problem')+'</span></li>').join('')+'</ul>':'<p>The home check was not recorded for this turnover.</p>')+'</div></div></section>');
+
+  // Guest items, robot vacuum, notes
+  const fl=(d.floor||[])[0];
+  h.push('<section class="band" style="padding-top:0"><div class="in grid3">'+
+    '<div class="card"><h3>Guest left behind</h3>'+(found.length?found.map(f=>(f.img?'<a href="'+e(f.url)+'" target="_blank" rel="noopener"><img class="fl" src="'+e(f.img)+'" alt="Item left by the guest"></a>':'')+'<b>'+e(f.note||'Item')+'</b><small>Found '+e(f.time)+'</small>').join('<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">'):'<p>Nothing was left behind.</p>')+'</div>'+
+    '<div class="card"><h3>'+e(fl?fl.name:'Floor cleaner')+'</h3>'+(floorDone?'<a href="'+e(d.floorPhotos[d.floorPhotos.length-1].url)+'" target="_blank" rel="noopener"><img class="fl" src="'+e(d.floorPhotos[d.floorPhotos.length-1].img)+'" alt="Robot vacuum"></a>':'<p><b style="color:var(--red)">Not done this time.</b></p>')+
+      (fl?'<ul class="steps">'+fl.steps.map(s=>'<li><span class="ck'+(floorDone?'':' no')+'"></span>'+e(s)+'</li>').join('')+'</ul>':'')+'</div>'+
+    '<div class="card"><h3>Notes from '+e(d.who||'the cleaner')+'</h3>'+(d.notes?'<blockquote>'+e(d.notes).replace(/\n/g,'<br>')+'</blockquote>':'<p>No notes.</p>')+'</div>'+
+    '</div></section>');
+
+  const [y,mo]=d.date.split('-');const mon=new Date(d.date+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',timeZone:'UTC'});
+  h.push('<footer class="band" style="padding-top:0"><div class="in card"><h3>Where the photos are</h3><div class="path"><span class="chip">Google Drive</span>›<span class="chip">'+e(d.root)+'</span>›<span class="chip">'+e(y)+'</span>›<span class="chip">'+e(mo+' '+mon)+'</span>›<a class="chip" href="'+e(d.folder)+'" target="_blank" rel="noopener">'+e(d.date)+' Turnover</a></div>'+
+    '<p style="margin:12px 0 0">Inside: Before, After, Damage and Maintenance, Supplies, Guest Left Items and Floor Cleaner Care. Every photo carries the date, time, room and cleaner\'s name, burned into the picture and saved in the file details. Problem photos also keep the untouched original from the phone.</p></div></footer>');
+
+  app.innerHTML=h.join('');
+  const b=document.getElementById('pdf');if(b)b.addEventListener('click',()=>{try{window.print()}catch(x){}});
+  for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+}
+function tile(cls,k,v,s){return '<div class="tile '+cls+'"><div class="k">'+e(k)+'</div><div class="v">'+e(v)+'</div><div class="s">'+e(s)+'</div></div>'}
+
+const q=new URLSearchParams(location.search),d=q.get('d'),k=q.get('k');
+if(window.REPORT_DATA)render(window.REPORT_DATA);
+else if(!d||!k)fail('This report link is not complete.','Open the report from the button in the "Cleaning complete" email.');
+else fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'getReport',args:[d,k]})})
+  .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'Error');render(j.r)})
+  .catch(x=>{const m=String(x&&x.message||x);/BADKEY/.test(m)?fail('This report link is not valid.','Open the report from the button in the "Cleaning complete" email.'):fail('Could not load the report.','Check your internet connection and reload this page. ('+m.slice(0,80)+')')});
+}
+</script>
+</body></html>
