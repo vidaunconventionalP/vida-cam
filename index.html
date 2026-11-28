@@ -119,12 +119,12 @@ function switchUser(){if(pending()){toast('Wait until all photos are uploaded',t
 function start(c){S.shots=c.shots||[];S.property=c.property||'';S.refs={};(c.refs||[]).forEach(function(r){S.refs[r.id]=r});
   var today=hiDay(),a=LS.get('active',null);
   if(a&&a.date&&!a.finished&&apart(a.date,today)<=1)S.date=a.date;else{S.date=today;if(!a||a.date!==today)a={date:today}}
-  S.act=a;LS.set('active',S.act);S.finished=!!S.act.finished;
+  S.act=a;S.synced=false;LS.set('active',S.act);S.finished=!!S.act.finished;
   S.thumbs=LS.get('thumbs:'+S.date,{});S.xlist=LS.get('x:'+S.date,[]);
   var sc=LS.get('st:'+S.date,null);S.done=(sc&&sc.done)||{Before:{},After:{}};S.extras=(sc&&sc.extras)||{Before:0,After:0};S.damage=(sc&&sc.damage)||0;
   cleanup();loadThumbs();dbAll(function(items){reconcile(items,0);goHome();pump();refresh()})}
 function refresh(){if(!S.pin||!navigator.onLine)return;call('startSession',[S.pin],function(c){LS.set('session',c);S.shots=c.shots;S.property=c.property;(c.refs||[]).forEach(function(r){S.refs[r.id]=r});sync()},function(){})}
-function sync(cb){call('getStatus',[S.pin,S.date],function(r){S.done=r.done;S.extras=r.extras||{Before:0,After:0};S.damage=r.damage||0;if(r.finished&&!S.finished){S.finished=true;S.act.finished=true;LS.set('active',S.act)}saveSt();rerender();if(cb)cb()},function(){if(cb)cb()})}
+function sync(cb){call('getStatus',[S.pin,S.date],function(r){if(r.date!==S.date){if(cb)cb();return}S.synced=true;S.done=r.done;S.extras=r.extras||{Before:0,After:0};S.damage=r.damage||0;if(r.finished&&!S.finished){S.finished=true;S.act.finished=true;LS.set('active',S.act)}saveSt();rerender();if(cb)cb()},function(){if(cb)cb()})}
 function saveSt(){LS.set('st:'+S.date,{done:S.done,extras:S.extras,damage:S.damage})}
 function cleanup(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(/^vc:(thumbs|x|st):/.test(k)&&k.slice(-10)!==S.date)localStorage.removeItem(k)}}catch(e){}}
 /* keep the screen in step with what is still waiting on the phone */
@@ -136,7 +136,7 @@ function reconcile(items,since){items.filter(function(i){return i.kind==='finish
 function finishFailed(r){LS.set('finishFail',r.missing||[]);(r.missingIds||[]).forEach(function(m){delete S.thumbs[m.phase+'/'+m.id]});LS.set('thumbs:'+S.date,S.thumbs);S.act.finished=false;LS.set('active',S.act);S.finished=false}
 /* ---------- status ---------- */
 function queued(ph,id){return S.queue.some(function(q){return q.kind==='photo'&&!q.extra&&q.phase===ph&&q.shotId===id})}
-function st(ph,id){if(queued(ph,id))return offline()?'saved':'up';return (S.done[ph]&&S.done[ph][id])||S.thumbs[ph+'/'+id]?'done':'todo'}
+function st(ph,id){if(queued(ph,id))return offline()?'saved':'up';if(S.done[ph]&&S.done[ph][id])return 'done';return !S.synced&&S.thumbs[ph+'/'+id]?'done':'todo'}
 function cnt(ph,only){var n=0;S.shots.forEach(function(s){var x=st(ph,s.id);if(only?x===only:x!=='todo')n++});return n}
 var LBL={done:'✓ Uploaded',up:'⬆ Uploading…',saved:'💾 Saved on phone',todo:'Needed'};
 function badge(x){return '<span class="status s-'+x+'">'+LBL[x]+'</span>'}
