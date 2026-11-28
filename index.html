@@ -26,6 +26,7 @@ button{font:inherit}
 .wrap{padding:14px 14px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
 .wrap.pad{padding-top:calc(14px + env(safe-area-inset-top))}
 .card{background:#fff;border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 2px 12px rgba(13,34,64,.08)}
+.card.bad{background:#fdeaea;border:2px solid #f2a5a5}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;padding:19px;font-size:21px;font-weight:800;color:#fff;background:var(--blue);margin-top:10px;cursor:pointer}
 .btn.green{background:var(--green)}.btn.ghost{background:#e2e8f1;color:var(--ink)}.btn.sm{padding:14px;font-size:17px}
 .btn:disabled{background:#c3cbd7;color:#fff}
@@ -36,22 +37,29 @@ button{font:inherit}
 .count{margin-left:auto;font-size:24px;font-weight:900;white-space:nowrap}
 .bar{height:10px;background:#e2e8f1;border-radius:9px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
 .pill{display:flex;align-items:center;gap:8px;border-radius:14px;padding:12px 14px;font-weight:700;font-size:16px;margin-bottom:12px}
-.pill.ok{background:#e1f5ea;color:#0b6e41}.pill.up{background:#e4ecfd;color:#1a4fb4}.pill.wait{background:#fff1d9;color:#8a5600}
+.pill.ok{background:#e1f5ea;color:#0b6e41}.pill.up{background:#e4ecfd;color:#1a4fb4}.pill.off{background:#e8edf5;color:#26364d}
 .hint{color:var(--mute);font-size:15px;text-align:center;margin-top:8px}
 .kicker{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
 .shot h2{font-size:29px;margin:6px 0 8px;line-height:1.12}.shot .tip{font-size:20px;color:#26364d}
+.chip{display:inline-block;background:#e6eefc;color:#1a4fb4;font-weight:800;font-size:15px;border-radius:999px;padding:6px 12px;margin-top:10px}
 .shutter{width:100%;border:0;border-radius:24px;background:var(--blue);color:#fff;padding:26px 10px;font-size:24px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;cursor:pointer}
 .shutter span{font-size:46px;line-height:1}
 .thumb{width:100%;border-radius:16px;display:block;margin-top:12px;max-height:260px;object-fit:cover}
 .status{display:inline-block;font-size:14px;font-weight:800;border-radius:999px;padding:4px 10px;margin-top:4px}
-.s-done{background:#e1f5ea;color:#0b6e41}.s-up{background:#e4ecfd;color:#1a4fb4}.s-wait{background:#fff1d9;color:#8a5600}.s-todo{background:#eef1f5;color:#5a6a80}
+.s-done{background:#e1f5ea;color:#0b6e41}.s-up{background:#e4ecfd;color:#1a4fb4}.s-saved{background:#e8edf5;color:#26364d}.s-todo{background:#eef1f5;color:#5a6a80}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .link{background:none;border:0;color:var(--blue);font-weight:800;font-size:17px;padding:10px 0;cursor:pointer}
+.minor{display:flex;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
 .room{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:18px 4px 8px}
 .item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 6px rgba(13,34,64,.06)}
 .item .ph{width:66px;height:66px;border-radius:12px;background:#e2e8f1;object-fit:cover;flex:none;display:grid;place-items:center;font-weight:900;color:var(--mute)}
 .item b{display:block;font-size:17px}
 .warn{background:#fff6e5;border:2px solid #f2c46b;border-radius:18px;padding:16px;margin-top:14px;font-size:18px}
+.xbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:2px dashed #b9c8e4;background:#f5f8fd;color:var(--blue);border-radius:14px;padding:13px;font-size:17px;font-weight:800;margin-top:12px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.rbtn{border:0;border-radius:16px;background:#f1f5fb;padding:18px 8px;font-size:18px;font-weight:800;color:var(--ink);cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.thumbs img{width:calc(25% - 5px);aspect-ratio:1;object-fit:cover;border-radius:10px}
+.tips{margin:8px 0 0;padding-left:22px;font-size:17px;color:#26364d}.tips li{margin:5px 0}
 textarea,input{width:100%;font:inherit;font-size:20px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff}
 input.pin{font-size:36px;text-align:center;letter-spacing:.4em}
 .err{color:var(--red);font-weight:700;text-align:center;min-height:1.4em;margin-top:8px}
@@ -70,15 +78,18 @@ input.pin{font-size:36px;text-align:center;letter-spacing:.4em}
 <div id="ov"></div>
 <input id="cam" type="file" accept="image/*" capture="environment" class="hide">
 <script>
-var API='https://script.google.com/macros/s/AKfycbxRXTSPlCIocOAlALSiv9TdYprFE08I5hF9dcWR78ETfFYkBy2d_bwqqgYhwvCHksPT7w/exec';
-var S={refs:{},rth:{},rfull:{},pin:'',shots:[],property:'',date:'',done:{Before:{},After:{}},thumbs:{},view:'',phase:'Before',idx:0,queue:[],busy:false,cur:null,fails:0,damage:0,dmg:[],note:'',finished:false,dark:false,target:null,rt:0};
+var API='https://script.google.com/macros/s/AKfycbxRXTSPlCIocOAlALSiv9TdYprFE08I5hF9dcWR78ETfFYkBy2d_bwqqgYhwvCHksPT7w/exec',TZ='Pacific/Honolulu';
+var S={refs:{},rth:{},rfull:{},pin:'',who:'',shots:[],property:'',date:'',done:{Before:{},After:{}},extras:{Before:0,After:0},damage:0,thumbs:{},xlist:[],act:{},view:'',phase:'Before',idx:0,queue:[],busy:false,cur:null,fails:0,note:'',finished:false,warn:'',target:null,rt:0,xphase:'Before',xroom:'',xfrom:'home',dfrom:'home'};
 var app=document.getElementById('app'),cam=document.getElementById('cam'),DB=null,tT=0,BIP=null;
 var LS={get:function(k,d){try{var v=localStorage.getItem('vc:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('vc:'+k,JSON.stringify(v))}catch(e){}}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* ---------- phone storage (photos wait here until uploaded) ---------- */
 function dbOpen(cb){if(DB)return cb();try{var r=indexedDB.open('vidacam',1);r.onupgradeneeded=function(){r.result.createObjectStore('q',{keyPath:'key'})};r.onsuccess=function(){DB=r.result;cb()};r.onerror=function(){cb()}}catch(e){cb()}}
 function dbPut(it){try{if(DB)DB.transaction('q','readwrite').objectStore('q').put(it)}catch(e){}}
 function dbDel(k){try{if(DB)DB.transaction('q','readwrite').objectStore('q').delete(k)}catch(e){}}
 function dbAll(cb){try{var r=DB.transaction('q').objectStore('q').getAll();r.onsuccess=function(){cb(r.result||[])};r.onerror=function(){cb([])}}catch(e){cb([])}}
+function bgSync(){try{if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(r){if(r.sync)return r.sync.register('vc-upload')}).catch(function(){})}catch(e){}}
+/* ---------- talking to Google ---------- */
 function call(fn,args,ok,fail){
   var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},120000);
   function err(m){m=String(m||'Error');if(/BADPIN|LOCKED/.test(m)){S.pin='';LS.set('pin','');showPin(m.replace(/^.*?(BADPIN|LOCKED): ?/,''))}if(fail)fail(m)}
@@ -87,72 +98,139 @@ function call(fn,args,ok,fail){
     .then(function(j){clearTimeout(timer);if(j&&j.ok){try{if(ok)ok(j.r)}catch(e){console.error(e)}}else err(j&&j.error)})
     .catch(function(e){clearTimeout(timer);err('NETWORK: '+((e&&e.message)||e))});
 }
-function toast(m,bad){var t=document.getElementById('toast');t.textContent=m;t.className='on'+(bad?' bad':'');clearTimeout(tT);tT=setTimeout(function(){t.className=bad?'bad':''},2300)}
+/* ---------- small helpers ---------- */
+function toast(m,bad){var t=document.getElementById('toast');t.textContent=m;t.className='on'+(bad?' bad':'');clearTimeout(tT);tT=setTimeout(function(){t.className=bad?'bad':''},2400)}
+function vib(){try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}}
+function hiDay(d){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d||new Date()),g=function(t){return p.filter(function(x){return x.type===t})[0].value};return g('year')+'-'+g('month')+'-'+g('day')}catch(e){return (d||new Date()).toISOString().slice(0,10)}}
+function hiStamp(d){try{return d.toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return d.toLocaleString()}}
+function apart(a,b){return Math.abs(new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5}
 function hdr(t,sub){return '<div class="top"><div class="brand"><div class="logo">📷</div>VidaUnconventional Cam</div>'+(t?'<h1>'+esc(t)+'</h1>':'')+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+'</div>'}
 function dateLabel(){try{return new Date(S.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}catch(e){return S.date}}
-function apart(a,b){return Math.abs(new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5}
+function offline(){return !navigator.onLine||S.fails>0}
 function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
 function installCard(){if(standalone()||LS.get('hideInstall',false))return '';var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);return '<div class="card"><b>📲 Put this app on your home screen</b><p style="font-size:17px;color:#26364d;margin:6px 0 0">'+(BIP?'Tap the button below.':ios?'In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.':'In Chrome, tap <b>⋮</b> (top right), then <b>Add to Home screen</b> or <b>Install app</b>.')+'</p>'+(BIP?'<button class="btn sm" onclick="installApp()">Install Vida Cam</button>':'')+'<button class="link" onclick="LS.set(\'hideInstall\',true);goHome()">Hide this</button></div>'}
 function installApp(){if(!BIP)return;BIP.prompt();BIP.userChoice.then(function(){BIP=null;goHome()})}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();BIP=e;if(S.view==='home')goHome()});
-function showPin(msg){S.view='pin';app.innerHTML=hdr('Welcome','Cleaning photo app')+'<div class="wrap"><div class="card center"><p style="font-size:20px;margin-top:0">Enter your cleaner code</p><input id="pin" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"><div class="err">'+esc(msg||'')+'</div><button class="btn" onclick="doLogin()">Start</button></div></div>';document.getElementById('pin').onkeydown=function(e){if(e.key==='Enter')doLogin()}}
-function doLogin(){var v=(document.getElementById('pin').value||'').trim();if(v)login(v)}
+/* ---------- sign in (once; after that it works offline) ---------- */
+function showPin(msg){S.view='pin';app.innerHTML=hdr('Welcome','Cleaning photo app')+'<div class="wrap"><div class="card"><p style="font-size:20px;margin:0 0 8px"><b>Your first name</b></p><input id="who" autocomplete="given-name" placeholder="Example: Maria" value="'+esc(S.who||LS.get('who',''))+'"><p style="font-size:20px;margin:18px 0 8px"><b>Cleaner code</b></p><input id="pin" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"><div class="err" id="perr">'+esc(msg||'')+'</div><button class="btn" onclick="doLogin()">Start</button></div></div>';document.getElementById('pin').onkeydown=function(e){if(e.key==='Enter')doLogin()}}
+function doLogin(){var w=(document.getElementById('who').value||'').trim(),v=(document.getElementById('pin').value||'').trim(),pe=document.getElementById('perr');if(!w){pe.textContent='Please type your first name.';return}if(!v){pe.textContent='Please type the cleaner code.';return}S.who=w;LS.set('who',w);showMsg('Loading…','Getting your photo list…');call('startSession',[v],function(c){S.pin=v;LS.set('pin',v);LS.set('session',c);start(c)},function(m){if(!/BADPIN|LOCKED/.test(m))showPin('No signal. You need internet the first time you sign in. After that the app works without signal.')})}
 function showMsg(t,m,retry){S.view='msg';app.innerHTML=hdr(t)+'<div class="wrap"><div class="card center"><p style="font-size:20px">'+esc(m)+'</p>'+(retry?'<button class="btn" onclick="boot()">Try again</button>':'')+'</div></div>'}
-function login(pin){showMsg('Loading…','Getting your photo list…');call('startSession',[pin],function(c){S.pin=pin;LS.set('pin',pin);S.shots=c.shots;S.property=c.property;(c.refs||[]).forEach(function(r){S.refs[r.id]=r});loadThumbs();var a=LS.get('active',null);S.date=(a&&a.date&&!a.finished&&apart(a.date,c.today)<=1)?a.date:c.today;LS.set('active',{date:S.date,finished:false});S.thumbs=LS.get('thumbs:'+S.date,{});dbAll(function(items){items.forEach(function(it){if(!S.queue.some(function(q){return q.key===it.key}))S.queue.push(it)});S.queue.sort(function(x,y){return x.t-y.t});sync(function(){goHome();pump()})})},function(m){if(!/BADPIN|LOCKED/.test(m))showMsg('No connection','Could not reach the photo service. Check Wi-Fi or cell signal, then try again.',true)})}
-function sync(cb){call('getStatus',[S.pin,S.date],function(r){S.done=r.done;S.damage=r.damage;S.finished=r.finished;if(cb)cb()},function(){if(cb)cb()})}
-function queued(ph,id){return S.queue.some(function(q){return q.phase===ph&&q.shotId===id})}
-function st(ph,id){if(queued(ph,id))return S.fails?'wait':'up';return S.done[ph]&&S.done[ph][id]?'done':'todo'}
+function switchUser(){if(pending()){toast('Wait until all photos are uploaded',true);return}S.pin='';LS.set('pin','');S.who='';LS.set('who','');showPin()}
+function start(c){S.shots=c.shots||[];S.property=c.property||'';S.refs={};(c.refs||[]).forEach(function(r){S.refs[r.id]=r});
+  var today=hiDay(),a=LS.get('active',null);
+  if(a&&a.date&&!a.finished&&apart(a.date,today)<=1)S.date=a.date;else{S.date=today;if(!a||a.date!==today)a={date:today}}
+  S.act=a;LS.set('active',S.act);S.finished=!!S.act.finished;
+  S.thumbs=LS.get('thumbs:'+S.date,{});S.xlist=LS.get('x:'+S.date,[]);
+  var sc=LS.get('st:'+S.date,null);S.done=(sc&&sc.done)||{Before:{},After:{}};S.extras=(sc&&sc.extras)||{Before:0,After:0};S.damage=(sc&&sc.damage)||0;
+  cleanup();loadThumbs();dbAll(function(items){reconcile(items,0);goHome();pump();refresh()})}
+function refresh(){if(!S.pin||!navigator.onLine)return;call('startSession',[S.pin],function(c){LS.set('session',c);S.shots=c.shots;S.property=c.property;(c.refs||[]).forEach(function(r){S.refs[r.id]=r});sync()},function(){})}
+function sync(cb){call('getStatus',[S.pin,S.date],function(r){S.done=r.done;S.extras=r.extras||{Before:0,After:0};S.damage=r.damage||0;if(r.finished&&!S.finished){S.finished=true;S.act.finished=true;LS.set('active',S.act)}saveSt();rerender();if(cb)cb()},function(){if(cb)cb()})}
+function saveSt(){LS.set('st:'+S.date,{done:S.done,extras:S.extras,damage:S.damage})}
+function cleanup(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(/^vc:(thumbs|x|st):/.test(k)&&k.slice(-10)!==S.date)localStorage.removeItem(k)}}catch(e){}}
+/* keep the screen in step with what is still waiting on the phone */
+function reconcile(items,since){items.filter(function(i){return i.kind==='finish'&&i.fail}).forEach(function(i){finishFailed(i.fail);dbDel(i.key)});
+  var keep=items.filter(function(i){return i.fn&&!i.fail}),keys=keep.map(function(i){return i.key});
+  S.queue=S.queue.filter(function(q){return q===S.cur||keys.indexOf(q.key)>=0||q.t>=since});
+  keep.forEach(function(it){if(!S.queue.some(function(q){return q.key===it.key}))S.queue.push(it)});
+  S.queue.sort(function(x,y){return x.t-y.t})}
+function finishFailed(r){LS.set('finishFail',r.missing||[]);(r.missingIds||[]).forEach(function(m){delete S.thumbs[m.phase+'/'+m.id]});LS.set('thumbs:'+S.date,S.thumbs);S.act.finished=false;LS.set('active',S.act);S.finished=false}
+/* ---------- status ---------- */
+function queued(ph,id){return S.queue.some(function(q){return q.kind==='photo'&&!q.extra&&q.phase===ph&&q.shotId===id})}
+function st(ph,id){if(queued(ph,id))return offline()?'saved':'up';return (S.done[ph]&&S.done[ph][id])||S.thumbs[ph+'/'+id]?'done':'todo'}
 function cnt(ph,only){var n=0;S.shots.forEach(function(s){var x=st(ph,s.id);if(only?x===only:x!=='todo')n++});return n}
-var LBL={done:'✓ Uploaded',up:'⬆ Uploading…',wait:'⚠ Waiting for signal',todo:'Needed'};
+var LBL={done:'✓ Uploaded',up:'⬆ Uploading…',saved:'💾 Saved on phone',todo:'Needed'};
 function badge(x){return '<span class="status s-'+x+'">'+LBL[x]+'</span>'}
-function pillHtml(){var n=S.queue.length,p=n>1?'s':'';if(!n)return '<div id="pill" class="pill ok">✓ All photos are uploaded</div>';if(S.fails)return '<div id="pill" class="pill wait">⚠ '+n+' photo'+p+' waiting for signal. Keep this app open.</div>';return '<div id="pill" class="pill up">⬆ Uploading '+n+' photo'+p+'…</div>'}
+function pending(){return S.queue.filter(function(q){return q.kind==='photo'}).length}
+function pillHtml(){var n=pending(),p=n===1?'':'s';if(!n)return '<div id="pill" class="pill ok">✓ All photos are uploaded</div>';if(offline())return '<div id="pill" class="pill off">📴 No signal: '+n+' photo'+p+' saved on this phone. They upload by themselves when signal comes back.</div>';return '<div id="pill" class="pill up">⬆ Uploading '+n+' photo'+p+'…</div>'}
 function updPill(){var p=document.getElementById('pill');if(p)p.outerHTML=pillHtml()}
-function dmgCount(){return S.damage+S.queue.filter(function(q){return q.phase==='Damage'}).length}
-function phaseCard(ph,ic,t,sub,n,T){return '<div class="card"><div class="phase" onclick="startPhase(\''+ph+'\')"><div class="ico">'+ic+'</div><div><h2>'+t+'</h2><p>'+sub+'</p></div><div class="count">'+n+'/'+T+'</div></div><div class="bar"><i style="width:'+Math.round(100*n/T)+'%"></i></div><button class="link" onclick="showList(\''+ph+'\')">See all '+ph.toLowerCase()+' photos ›</button></div>'}
-function goHome(){S.view='home';var T=S.shots.length,b=cnt('Before'),a=cnt('After'),ready=cnt('Before','done')===T&&cnt('After','done')===T&&!S.queue.length,main;
-if(S.finished)main='<div class="card center"><div class="big">✅</div><h2>Cleaning complete</h2><p class="hint">Thank you! The owner has today\'s photos.</p></div>';
-else if(b<T)main='<button class="btn" onclick="startPhase(\'Before\')">📷 '+(b?'Continue':'Start')+' before photos</button>';
-else if(a<T)main='<button class="btn" onclick="startPhase(\'After\')">📷 '+(a?'Continue':'Start')+' after photos</button>';
-else main='<button class="btn green" '+(ready?'':'disabled ')+'onclick="finish()">✓ Cleaning complete</button>'+(ready?'':'<div class="hint">Waiting for the last photos to upload…</div>');
-app.innerHTML=hdr(S.property,dateLabel())+'<div class="wrap">'+pillHtml()+main+'<div style="height:14px"></div>'+installCard()+phaseCard('Before','🧹','Before cleaning','Take these first, when you arrive',b,T)+phaseCard('After','✨','After cleaning','Take these when each room is done',a,T)+'<div class="card phase" onclick="showDamage()"><div class="ico" style="background:#fdeaea">⚠️</div><div><h2>Report a problem</h2><p>Damage, broken items or repairs</p></div><div class="count">'+dmgCount()+'</div></div><div class="card phase" onclick="showGuide()"><div class="ico">📖</div><div><h2>Reference guide</h2><p>How the owner wants each area set up</p></div><div class="count" style="font-size:18px">'+Object.keys(S.refs).length+' ›</div></div>'+(!S.finished&&(b<T||a<T)?'<button class="btn green" disabled>✓ Cleaning complete</button><div class="hint">Take all '+T+' before and all '+T+' after photos first.</div>':'')+'</div>'}
+function xCount(ph){var loc=S.xlist.filter(function(x){return x.p===ph}).length,srv=(ph==='Damage'?S.damage:(S.extras[ph]||0))+S.queue.filter(function(q){return q.kind==='photo'&&q.phase===ph&&(ph==='Damage'||q.extra)}).length;return Math.max(loc,srv)}
+/* ---------- home ---------- */
+function phaseCard(ph,ic,t,sub,n,T){var x=xCount(ph);return '<div class="card"><div class="phase" onclick="startPhase(\''+ph+'\')"><div class="ico">'+ic+'</div><div><h2>'+t+'</h2><p>'+sub+'</p></div><div class="count">'+n+'/'+T+'</div></div><div class="bar"><i style="width:'+Math.round(100*n/T)+'%"></i></div><button class="xbtn" onclick="startExtra(\''+ph+'\',\'\',\'home\')">＋ Extra '+ph.toLowerCase()+' photos'+(x?' ('+x+' taken)':'')+'</button><button class="link" onclick="showList(\''+ph+'\')">See all '+ph.toLowerCase()+' photos ›</button></div>'}
+function tipsCard(){if(LS.get('hideTips',false)||cnt('Before')>0)return '';return '<div class="card"><b>📸 Before you start</b><ol class="tips"><li>Turn on all the lights and open the blinds.</li><li>Take the <b>before</b> photos first, before you move or clean anything.</li><li>For whole-room photos, hold the phone <b>sideways</b>.</li><li>No signal? Keep going. Photos save on the phone and upload by themselves later.</li></ol><button class="link" onclick="LS.set(\'hideTips\',true);goHome()">Got it</button></div>'}
+function failCard(){var f=LS.get('finishFail',null);if(!f||!f.length)return '';return '<div class="card bad"><b>⚠️ These photos did not reach the owner. Please take them again:</b><ul class="miss">'+f.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul></div>'}
+function goHome(){S.view='home';var T=S.shots.length,b=cnt('Before'),a=cnt('After'),main;
+  if(S.finished)main='<div class="card center"><div class="big">✅</div><h2>Cleaning complete</h2><p class="hint">'+(pending()?'Photos will finish uploading by themselves. Keep the app installed.':'Thank you! The owner has today\'s photos.')+'</p></div>';
+  else if(b<T)main='<button class="btn" onclick="startPhase(\'Before\')">📷 '+(b?'Continue':'Start')+' before photos</button>';
+  else if(a<T)main='<button class="btn" onclick="startPhase(\'After\')">📷 '+(a?'Continue':'Start')+' after photos</button>';
+  else main='<button class="btn green" onclick="showFinish()">✓ Cleaning complete</button>';
+  app.innerHTML=hdr(S.property,(S.who?'Hi '+S.who+' · ':'')+dateLabel())+'<div class="wrap">'+pillHtml()+failCard()+main+'<div style="height:14px"></div>'+tipsCard()+installCard()+phaseCard('Before','🧹','Before cleaning','Take these first, when you arrive',b,T)+phaseCard('After','✨','After cleaning','Take these when each room is done',a,T)+'<div class="card phase" onclick="S.dfrom=\'home\';showDamage()"><div class="ico" style="background:#fdeaea">⚠️</div><div><h2>Report a problem</h2><p>Damage, broken items or repairs</p></div><div class="count">'+xCount('Damage')+'</div></div><div class="card phase" onclick="showGuide()"><div class="ico">📖</div><div><h2>Reference guide</h2><p>How the owner wants each area set up</p></div><div class="count" style="font-size:18px">'+Object.keys(S.refs).length+' ›</div></div>'+(!S.finished&&(b<T||a<T)?'<button class="btn green" disabled>✓ Cleaning complete</button><div class="hint">Take all '+T+' before and all '+T+' after photos first.</div>':'')+'<p class="hint"><button class="link" onclick="switchUser()">Not '+esc(S.who||'you')+'? Switch cleaner</button></p></div>'}
+/* ---------- required photos ---------- */
+function wide(s){return /^Whole/i.test(s.label)}
 function nextTodo(ph,from){var T=S.shots.length;for(var k=1;k<=T;k++){var i=(from+k+T)%T;if(st(ph,S.shots[i].id)==='todo')return i}return -1}
-function startPhase(ph){S.phase=ph;var i=nextTodo(ph,-1);if(i<0){showList(ph);return}S.idx=i;S.dark=false;showCap()}
+function startPhase(ph){S.phase=ph;var i=nextTodo(ph,-1);if(i<0){showList(ph);return}S.idx=i;S.warn='';showCap()}
 function showCap(){S.view='cap';var s=S.shots[S.idx],T=S.shots.length,ph=S.phase,x=st(ph,s.id),th=S.thumbs[ph+'/'+s.id];
-app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="goHome()">‹ Home</button><button class="link" onclick="showList(\''+ph+'\')">All photos ('+cnt(ph)+'/'+T+')</button></div>'+pillHtml()+'<div class="card shot"><div class="kicker">'+ph+' cleaning · photo '+(S.idx+1)+' of '+T+'</div><h2>'+esc(s.room)+': '+esc(s.label)+'</h2><div class="tip">'+esc(s.tip)+'</div>'+refStrip(s)+(S.dark?'<div class="warn"><b>This photo looks dark.</b><br>Turn on the lights or open the blinds, then retake it.<div class="row"><button class="btn sm" onclick="shoot()">Retake</button><button class="btn sm ghost" onclick="keepDark()">Keep it</button></div></div>':'')+'<button class="shutter" onclick="shoot()"><span>📷</span>'+(x==='todo'?'Take photo':'Retake photo')+'</button>'+(th?'<img class="thumb" src="'+th+'">':'')+(x!=='todo'?'<div>'+badge(x)+'</div>':'')+'</div><div class="row"><button class="btn ghost sm" onclick="step(-1)">‹ Back</button><button class="btn ghost sm" onclick="step(1)">Skip ›</button></div></div>'}
-function step(d){var T=S.shots.length;S.idx=(S.idx+d+T)%T;S.dark=false;showCap()}
-function keepDark(){S.dark=false;advance()}
-function shoot(){S.target={phase:S.phase,shotId:S.shots[S.idx].id};cam.value='';cam.click()}
-function advance(){var ph=S.phase,i=nextTodo(ph,S.idx);if(i<0){toast('🎉 All '+ph.toLowerCase()+' photos taken!');goHome();return}S.idx=i;S.dark=false;showCap()}
-cam.onchange=function(){var f=cam.files&&cam.files[0],t=S.target;if(!f||!t)return;toast('Saving photo…');shrink(f,function(data,thumb,dark){added(t,data,thumb,dark)})};
-function shrink(file,cb){var url=URL.createObjectURL(file),img=new Image();img.onload=function(){var w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,2048/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var data=c.toDataURL('image/jpeg',0.85),k=document.createElement('canvas'),ks=320/Math.max(w,h);k.width=Math.round(w*ks);k.height=Math.round(h*ks);var x=k.getContext('2d');x.drawImage(img,0,0,k.width,k.height);URL.revokeObjectURL(url);cb(data,k.toDataURL('image/jpeg',0.7),light(x,k.width,k.height)<45)};img.onerror=function(){URL.revokeObjectURL(url);toast('Could not read that photo. Please try again.',true)};img.src=url}
+  app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="goHome()">‹ Home</button><button class="link" onclick="showList(\''+ph+'\')">All photos ('+cnt(ph)+'/'+T+')</button></div>'+pillHtml()+'<div class="card shot"><div class="kicker">'+ph+' cleaning · photo '+(S.idx+1)+' of '+T+'</div><h2>'+esc(s.room)+': '+esc(s.label)+'</h2><div class="tip">'+esc(s.tip)+'</div>'+(wide(s)?'<span class="chip">↔ Hold the phone sideways</span>':'')+refStrip(s)+(S.warn?'<div class="warn"><b>'+esc(S.warn)+'</b><div class="row"><button class="btn sm" onclick="shoot()">Retake</button><button class="btn sm ghost" onclick="keepIt()">Keep it</button></div></div>':'')+'<button class="shutter" onclick="shoot()"><span>📷</span>'+(x==='todo'?'Take photo':'Retake photo')+'</button>'+(th?'<img class="thumb" src="'+th+'">':'')+(x!=='todo'?'<div>'+badge(x)+'</div>':'')+'<div class="minor"><button class="link" onclick="startExtra(S.phase,S.shots[S.idx].room,\'cap\')">＋ Extra photo here</button><button class="link" style="color:var(--red)" onclick="S.dfrom=\'cap\';showDamage()">⚠️ Problem</button></div></div><div class="row"><button class="btn ghost sm" onclick="step(-1)">‹ Back</button><button class="btn ghost sm" onclick="step(1)">Skip ›</button></div><p class="hint"><button class="link" style="color:var(--mute)" onclick="cantTake()">Can\'t take this photo?</button></p></div>'}
+function step(d){var T=S.shots.length;S.idx=(S.idx+d+T)%T;S.warn='';showCap()}
+function keepIt(){S.warn='';advance()}
+function shoot(){var s=S.shots[S.idx];S.target={phase:S.phase,shotId:s.id,room:s.room,label:s.label,wide:wide(s)};openCam()}
+function openCam(){cam.value='';cam.click()}
+function advance(){var ph=S.phase,i=nextTodo(ph,S.idx);if(i<0){toast('🎉 All '+ph.toLowerCase()+' photos taken!');goHome();return}S.idx=i;S.warn='';showCap()}
+function cantTake(){S.view='cant';var s=S.shots[S.idx];app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="showCap()">‹ Back</button></div><div class="card shot"><div class="kicker">'+S.phase+' · '+esc(s.room)+': '+esc(s.label)+'</div><h2>Why can\'t you take this photo?</h2><div class="grid2">'+['Room is locked','Guest is still here','Item is missing','Not safe to reach'].map(function(r){return '<button class="rbtn" onclick="notTaken(this.textContent)">'+r+'</button>'}).join('')+'</div><input id="why" placeholder="Other reason" style="margin-top:12px" maxlength="60"><button class="btn" onclick="notTaken(document.getElementById(\'why\').value)">Save reason</button><p class="hint">The owner will see your reason instead of a photo.</p></div></div>'}
+function notTaken(r){r=String(r||'').trim().slice(0,60);if(!r){toast('Please tap or type a reason',true);return}var s=S.shots[S.idx],c=document.createElement('canvas');c.width=1200;c.height=900;var x=c.getContext('2d');x.fillStyle='#eef1f5';x.fillRect(0,0,1200,900);x.fillStyle='#cc3434';x.font='bold 70px sans-serif';x.fillText('PHOTO NOT TAKEN',60,220);x.fillStyle='#0d1b2e';x.font='bold 44px sans-serif';x.fillText((s.room+': '+s.label).slice(0,48),60,340);x.font='42px sans-serif';x.fillText('Reason: '+r,60,440);var t={phase:S.phase,shotId:s.id,room:s.room,label:s.label,note:'NOT TAKEN: '+r},when=new Date();stampOn(c,t,when);var k=document.createElement('canvas');k.width=320;k.height=240;k.getContext('2d').drawImage(c,0,0,320,240);S.view='cap';added(t,c.toDataURL('image/jpeg',0.8),k.toDataURL('image/jpeg',0.7),'',when)}
+/* ---------- taking a photo: resize, check light/angle, stamp date & place ---------- */
+cam.onchange=function(){var f=cam.files&&cam.files[0],t=S.target;if(!f||!t)return;var when=new Date();toast('Saving photo…');shrink(f,t,when,function(data,thumb,warn){added(t,data,thumb,warn,when)})};
+function shrink(file,t,when,cb){var url=URL.createObjectURL(file),img=new Image();img.onload=function(){var w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,2048/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var tsz=(t.extra||t.phase==='Damage')?160:320,k=document.createElement('canvas'),ks=tsz/Math.max(w,h);k.width=Math.round(w*ks);k.height=Math.round(h*ks);var x=k.getContext('2d');x.drawImage(img,0,0,k.width,k.height);var warn='';if(light(x,k.width,k.height)<45)warn='This photo looks dark. Turn on the lights or open the blinds, then retake it.';else if(t.wide&&h>w*1.05)warn='Turn the phone sideways to fit the whole room, then retake it.';stampOn(c,t,when);URL.revokeObjectURL(url);cb(c.toDataURL('image/jpeg',0.85),k.toDataURL('image/jpeg',0.7),warn)};img.onerror=function(){URL.revokeObjectURL(url);toast('Could not read that photo. Please try again.',true)};img.src=url}
 function light(x,w,h){try{var d=x.getImageData(0,0,w,h).data,s=0,n=0;for(var i=0;i<d.length;i+=16){s+=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];n++}return s/n}catch(e){return 128}}
-function added(t,data,thumb,dark){var now=Date.now(),it={key:t.phase+'|'+t.shotId+'|'+now,t:now,phase:t.phase,shotId:t.shotId,date:S.date,data:data,note:t.note||''};
-if(t.phase!=='Damage'){S.queue=S.queue.filter(function(q){if(q!==S.cur&&q.phase===t.phase&&q.shotId===t.shotId){dbDel(q.key);return false}return true});S.thumbs[t.phase+'/'+t.shotId]=thumb;LS.set('thumbs:'+S.date,S.thumbs)}else S.dmg.push(thumb);
-S.queue.push(it);dbPut(it);pump();
-if(t.phase==='Damage'){toast('✓ Problem photo saved');showDamage();return}
-if(dark){S.dark=true;showCap();return}
-toast('✓ Got it! Next photo…');advance()}
-function showDamage(){S.view='dmg';app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="goHome()">‹ Home</button></div>'+pillHtml()+'<div class="card shot"><div class="kicker" style="color:var(--red)">Report a problem</div><h2>What is wrong?</h2><textarea id="note" rows="3" placeholder="Example: Crack in the bathroom mirror">'+esc(S.note)+'</textarea><button class="shutter" style="background:var(--red)" onclick="shootDmg()"><span>📷</span>Take photo of the problem</button>'+(S.dmg.length?'<div class="row" style="flex-wrap:wrap;margin-top:12px">'+S.dmg.map(function(u){return '<img src="'+u+'" style="width:30%;border-radius:12px">'}).join('')+'</div>':'')+'<p class="hint">'+dmgCount()+' problem photo(s) sent today</p></div><button class="btn ghost" onclick="S.note=\'\';goHome()">Done</button></div>';var n=document.getElementById('note');n.oninput=function(){S.note=n.value}}
-function shootDmg(){var n=(document.getElementById('note').value||'').trim();S.note=n;S.target={phase:'Damage',shotId:'damage',note:n||'No description'};cam.value='';cam.click()}
+function stampOn(c,t,when){try{var x=c.getContext('2d'),bh=Math.max(30,Math.round(Math.min(c.width,c.height)*0.05)),fs=Math.round(bh*0.5),f=function(){x.font='bold '+fs+'px -apple-system,Roboto,Arial,sans-serif'},txt=[S.property,(t.phase==='Damage'?'PROBLEM':t.phase.toUpperCase())+(t.extra?' (extra)':''),t.label?(t.room+': '+t.label):(t.room||t.note||''),hiStamp(when)+' HST',S.who].filter(Boolean).join('  ·  ');x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,c.height-bh,c.width,bh);f();while(fs>10&&x.measureText(txt).width>c.width-bh){fs--;f()}x.fillStyle='#fff';x.textBaseline='middle';x.fillText(txt,Math.round(bh*0.4),c.height-bh/2)}catch(e){}}
+function added(t,data,thumb,warn,when){vib();var now=Date.now(),key=t.phase+'|'+(t.extra?'x':(t.shotId||'d'))+'|'+now+'|'+Math.random().toString(36).slice(2,7);
+  if(!S.act.started){S.act.started=when.toISOString();LS.set('active',S.act)}
+  var it={key:key,t:now,kind:'photo',fn:'uploadPhoto',phase:t.phase,shotId:t.shotId||'',extra:!!t.extra,date:S.date,args:[{pin:S.pin,phase:t.phase,shotId:t.shotId||'',extra:!!t.extra,room:t.room||'',date:S.date,data:data,note:t.note||'',key:key,taken:when.toISOString(),who:S.who}]};
+  if(t.phase!=='Damage'&&!t.extra){S.queue=S.queue.filter(function(q){if(q!==S.cur&&q.kind==='photo'&&!q.extra&&q.phase===t.phase&&q.shotId===t.shotId){dbDel(q.key);return false}return true});S.thumbs[t.phase+'/'+t.shotId]=thumb;LS.set('thumbs:'+S.date,S.thumbs)}
+  else{S.xlist.push({p:t.phase,r:t.room||'',th:thumb});if(S.xlist.length>150)S.xlist=S.xlist.slice(-150);LS.set('x:'+S.date,S.xlist)}
+  S.queue.push(it);dbPut(it);bgSync();pump();
+  if(t.phase==='Damage'){toast('✓ Problem photo saved');showDamage();return}
+  if(t.extra){toast('✓ Saved. Take another or tap Done');showExtra();return}
+  if(warn){S.warn=warn;showCap();return}
+  toast('✓ Got it! Next photo…');advance()}
+/* ---------- extra photos (unlimited) ---------- */
+function rooms(){var r=[];S.shots.forEach(function(s){if(r.indexOf(s.room)<0)r.push(s.room)});['Laundry','Outside','Other'].forEach(function(x){if(r.indexOf(x)<0)r.push(x)});return r}
+function startExtra(ph,room,from){S.xphase=ph;S.xfrom=from||'home';S.note='';if(room){S.xroom=room;showExtra()}else showRoomPick()}
+function showRoomPick(){S.view='pick';app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="xBack()">‹ Back</button></div><div class="card shot"><div class="kicker">'+S.xphase+' · extra photos</div><h2>Which room?</h2><div class="grid2">'+rooms().map(function(r,i){return '<button class="rbtn" onclick="pickRoom('+i+')">'+esc(r)+'</button>'}).join('')+'</div></div></div>'}
+function pickRoom(i){S.xroom=rooms()[i];showExtra()}
+function showExtra(){S.view='extra';var mine=S.xlist.filter(function(x){return x.p===S.xphase&&x.r===S.xroom});app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="xBack()">‹ Done</button><button class="link" onclick="showRoomPick()">Change room</button></div>'+pillHtml()+'<div class="card shot"><div class="kicker">'+S.xphase+' · extra photos · take as many as you want</div><h2>'+esc(S.xroom)+'</h2><input id="note" placeholder="What is it? (optional)" maxlength="80" value="'+esc(S.note)+'"><button class="shutter" onclick="shootExtra()"><span>📷</span>Take extra photo</button>'+(mine.length?'<div class="thumbs">'+mine.slice(-12).map(function(x){return '<img src="'+x.th+'">'}).join('')+'</div><p class="hint">'+mine.length+' extra photo'+(mine.length>1?'s':'')+' in '+esc(S.xroom)+'</p>':'')+'</div><button class="btn ghost" onclick="xBack()">Done</button></div>';var n=document.getElementById('note');n.oninput=function(){S.note=n.value}}
+function shootExtra(){var n=(document.getElementById('note').value||'').trim();S.target={phase:S.xphase,extra:true,room:S.xroom,note:n};S.note='';openCam()}
+function xBack(){if(S.xfrom==='cap')showCap();else goHome()}
+/* ---------- problems ---------- */
+function showDamage(){S.view='dmg';var mine=S.xlist.filter(function(x){return x.p==='Damage'});app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="dmgBack()">‹ Back</button></div>'+pillHtml()+'<div class="card shot"><div class="kicker" style="color:var(--red)">Report a problem</div><h2>What is wrong?</h2><textarea id="note" rows="3" placeholder="Example: Crack in the bathroom mirror">'+esc(S.note)+'</textarea><button class="shutter" style="background:var(--red)" onclick="shootDmg()"><span>📷</span>Take photo of the problem</button>'+(mine.length?'<div class="thumbs">'+mine.slice(-12).map(function(x){return '<img src="'+x.th+'">'}).join('')+'</div>':'')+'<p class="hint">'+xCount('Damage')+' problem photo(s) today. The owner sees these first.</p></div><button class="btn ghost" onclick="S.note=\'\';dmgBack()">Done</button></div>';var n=document.getElementById('note');n.oninput=function(){S.note=n.value}}
+function dmgBack(){if(S.dfrom==='cap')showCap();else goHome()}
+function shootDmg(){var n=(document.getElementById('note').value||'').trim();S.note=n;S.target={phase:'Damage',shotId:'',note:n||'No description'};openCam()}
+/* ---------- finish (works offline too) ---------- */
+function showFinish(){S.view='finish';app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="goHome()">‹ Back</button></div><div class="card shot"><div class="kicker" style="color:var(--green)">Almost done</div><h2>Anything the owner should know?</h2><textarea id="fnote" rows="4" placeholder="Optional. Example: low on coffee, guest left a jacket"></textarea><button class="btn green" onclick="doFinish()">✓ Finish cleaning</button></div></div>'}
+function doFinish(){var notes=(document.getElementById('fnote').value||'').trim(),now=new Date();S.act.finished=true;S.act.finishedAt=now.toISOString();LS.set('active',S.act);S.finished=true;LS.set('finishFail',null);
+  S.queue=S.queue.filter(function(q){if(q.kind==='finish'&&q!==S.cur){dbDel(q.key);return false}return true});
+  var it={key:'finish|'+S.date+'|'+now.getTime(),t:now.getTime(),kind:'finish',fn:'finishTurnover',date:S.date,args:[S.pin,S.date,{who:S.who,notes:notes,started:S.act.started||'',finished:now.toISOString()}]};
+  S.queue.push(it);dbPut(it);bgSync();vib();pump();showDone()}
+function showDone(){S.view='done';var n=pending();app.innerHTML=hdr(S.property,dateLabel())+'<div class="wrap">'+pillHtml()+'<div class="card center"><div class="big">✅</div><h2 style="font-size:30px">Great job'+(S.who?', '+esc(S.who):'')+'!</h2><p style="font-size:20px">'+(n?'Your photos are saved on this phone. They will upload by themselves when you have signal. Please don\'t delete the app until it says <b>All photos are uploaded</b>.':'All photos are uploaded. The owner has been notified.')+'</p></div><button class="btn ghost" onclick="goHome()">Back to start</button></div>'}
+/* ---------- upload line: one photo at a time, oldest first, then the finish note ---------- */
+function removeItem(it){S.queue=S.queue.filter(function(q){return q!==it});dbDel(it.key)}
+function pump(){if(S.busy||!S.pin||!S.queue.length){rerender();return}
+  var it=S.queue.filter(function(q){return q.kind!=='finish'})[0]||S.queue[0];S.busy=true;S.cur=it;rerender();
+  var args=it.args.slice();if(it.kind==='finish')args[0]=S.pin;else args[0]=Object.assign({},args[0],{pin:S.pin});
+  call(it.fn,args,function(r){S.busy=false;S.cur=null;S.fails=0;removeItem(it);
+    if(it.kind==='finish'){if(r&&r.ok===false){finishFailed(r);toast('Some photos are missing. See Home.',true);if(S.view==='done')goHome()}}
+    else if(it.extra)S.extras[it.phase]=(S.extras[it.phase]||0)+1;
+    else if(it.phase==='Damage')S.damage++;
+    else if(it.date===S.date)S.done[it.phase][it.shotId]=true;
+    saveSt();pump()},
+  function(m){S.busy=false;S.cur=null;S.fails++;if(!/NETWORK|HTTP|BADPIN|LOCKED/.test(m)){S.queue=S.queue.filter(function(q){return q!==it});S.queue.push(it)}rerender();clearTimeout(S.rt);if(S.pin)S.rt=setTimeout(pump,Math.min(30000,3000*S.fails))})}
+function rerender(){var v=S.view;if(v==='home')goHome();else if(v==='list')showList(S.phase);else if(v==='cap')showCap();else if(v==='guide')showGuide();else if(v==='done')showDone();else if(v==='pick')showRoomPick();else updPill()}
+/* ---------- lists and owner reference ---------- */
 function showList(ph){S.view='list';S.phase=ph;var T=S.shots.length,h='',last='';S.shots.forEach(function(s,i){if(s.room!==last){h+='<div class="room">'+esc(s.room)+'</div>';last=s.room}var th=S.thumbs[ph+'/'+s.id];h+='<div class="item" onclick="openShot('+i+')">'+(th?'<img class="ph" src="'+th+'">':'<div class="ph">'+(i+1)+'</div>')+'<div style="flex:1"><b>'+esc(s.label)+'</b>'+badge(st(ph,s.id))+'</div><div style="font-size:24px;color:var(--mute)">›</div></div>'});
-app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="goHome()">‹ Home</button><span style="font-weight:800">'+ph+' photos · '+cnt(ph)+'/'+T+'</span></div>'+pillHtml()+'<p class="hint" style="text-align:left;margin:0 4px">Tap any photo to take or retake it.</p>'+h+'</div>'}
-function openShot(i){S.idx=i;S.dark=false;showCap()}
-function rerender(){if(S.view==='home')goHome();else if(S.view==='list')showList(S.phase);else if(S.view==='cap')showCap();else if(S.view==='guide')showGuide();else updPill()}
-function pump(){if(S.busy||!S.queue.length||!S.pin){rerender();return}var it=S.queue[0];S.busy=true;S.cur=it;rerender();
-call('uploadPhoto',[{pin:S.pin,phase:it.phase,shotId:it.shotId,date:it.date,data:it.data,note:it.note}],function(){S.busy=false;S.cur=null;S.fails=0;S.queue=S.queue.filter(function(q){return q.key!==it.key});dbDel(it.key);if(it.phase==='Damage')S.damage++;else if(it.date===S.date)S.done[it.phase][it.shotId]=true;pump()},
-function(){S.busy=false;S.cur=null;S.fails++;rerender();clearTimeout(S.rt);if(S.pin)S.rt=setTimeout(pump,Math.min(30000,3000*S.fails))})}
-function finish(){showMsg('Finishing…','Checking that every photo is saved…');call('finishTurnover',[S.pin,S.date],function(r){if(r.ok){S.finished=true;LS.set('active',{date:S.date,finished:true});S.view='done';app.innerHTML=hdr(S.property,dateLabel())+'<div class="wrap"><div class="card center"><div class="big">✅</div><h2 style="font-size:30px">Cleaning complete!</h2><p style="font-size:20px">Thank you. Every photo is saved for the owner.</p></div><button class="btn ghost" onclick="goHome()">Back to start</button></div>'}else{S.view='msg';app.innerHTML=hdr('Almost done')+'<div class="wrap"><div class="card"><p style="font-size:20px;margin-top:0">These photos are still needed:</p><ul class="miss">'+r.missing.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul></div><button class="btn" onclick="sync(goHome)">OK</button></div>'}},function(m){if(!/BADPIN|LOCKED/.test(m)){toast('No connection. Try again in a moment.',true);goHome()}})}
-function loadThumbs(){var v=LS.get('rthv',null);if(v&&v.d&&v.n===Object.keys(S.refs).length){S.rth=v.d;return}call('getRefThumbs',[S.pin],function(t){try{S.rth=JSON.parse(t);LS.set('rthv',{n:Object.keys(S.rth).length,d:S.rth});rerender()}catch(e){}})}
+  app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="goHome()">‹ Home</button><span style="font-weight:800">'+ph+' photos · '+cnt(ph)+'/'+T+'</span></div>'+pillHtml()+'<button class="xbtn" style="margin:0 0 6px" onclick="startExtra(\''+ph+'\',\'\',\'home\')">＋ Extra '+ph.toLowerCase()+' photos</button><p class="hint" style="text-align:left;margin:6px 4px 0">Tap any photo to take or retake it.</p>'+h+'</div>'}
+function openShot(i){S.idx=i;S.warn='';showCap()}
+function loadThumbs(){var v=LS.get('rthv',null);if(v&&v.d&&v.n===Object.keys(S.refs).length){S.rth=v.d;return}if(!navigator.onLine||!S.pin)return;call('getRefThumbs',[S.pin],function(t){try{S.rth=JSON.parse(t);LS.set('rthv',{n:Object.keys(S.rth).length,d:S.rth});rerender()}catch(e){}})}
 function refStrip(s){var h='';if(S.phase==='After'&&S.thumbs['Before/'+s.id])h+='<figure onclick="showBefore(\''+s.id+'\')"><img src="'+S.thumbs['Before/'+s.id]+'"><figcaption><b>Your before photo</b></figcaption></figure>';(s.refs||[]).forEach(function(id){var r=S.refs[id];if(!r)return;h+='<figure onclick="showRef('+id+')">'+(S.rth[id]?'<img src="'+S.rth[id]+'">':'<div class="ph0"></div>')+'<figcaption>'+esc(r.name)+'</figcaption></figure>'});return h?'<div class="kicker" style="margin-top:14px;color:var(--mute)">Owner reference · tap to enlarge</div><div class="refs">'+h+'</div>':''}
 function showImg(src,title,cap){var o=document.getElementById('ov');o.innerHTML='<img id="ovimg" src="'+src+'"><h3>'+esc(title)+'</h3><p>'+esc(cap)+'</p><button class="btn" onclick="hideOv()">Close</button>';o.className='on'}
 function hideOv(){document.getElementById('ov').className=''}
 function showBefore(id){showImg(S.thumbs['Before/'+id],'Your before photo','Match this angle for the after photo.')}
-function showRef(id){var r=S.refs[id];if(!r)return;showImg(S.rfull[id]||S.rth[id]||'',r.name,r.caption);if(!S.rfull[id])call('getRefFull',[S.pin,id],function(u){if(u){S.rfull[id]=u;var im=document.getElementById('ovimg');if(im)im.src=u}})}
+function showRef(id){var r=S.refs[id];if(!r)return;showImg(S.rfull[id]||S.rth[id]||'',r.name,r.caption);if(!S.rfull[id]&&navigator.onLine)call('getRefFull',[S.pin,id],function(u){if(u){S.rfull[id]=u;var im=document.getElementById('ovimg');if(im)im.src=u}})}
 function showGuide(){S.view='guide';var h='',last='';Object.keys(S.refs).map(Number).sort(function(a,b){return a-b}).forEach(function(id){var r=S.refs[id];if(r.area!==last){h+='<div class="room">'+esc(r.area)+'</div>';last=r.area}h+='<div class="item" onclick="showRef('+id+')">'+(S.rth[id]?'<img class="ph" src="'+S.rth[id]+'">':'<div class="ph">'+id+'</div>')+'<div style="flex:1"><b>'+esc(r.name)+'</b><span style="font-size:14px;color:var(--mute)">'+esc(r.caption)+'</span></div></div>'});app.innerHTML='<div class="wrap pad"><div class="nav"><button class="link" onclick="goHome()">‹ Home</button><span style="font-weight:800">Reference guide</span></div><p class="hint" style="text-align:left;margin:0 4px">How the owner wants each area set up. Tap a photo to enlarge.</p>'+h+'</div>'}
-window.addEventListener('online',function(){clearTimeout(S.rt);pump()});
-window.addEventListener('beforeunload',function(e){if(S.queue.length){e.preventDefault();e.returnValue=''}});
-if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
-function boot(){dbOpen(function(){var p=LS.get('pin','');if(p)login(p);else showPin()})}
+/* ---------- connection changes ---------- */
+window.addEventListener('online',function(){S.fails=0;clearTimeout(S.rt);pump();refresh()});
+window.addEventListener('offline',function(){rerender()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!S.pin)return;var since=Date.now()-5000;dbAll(function(items){reconcile(items,since);pump()})});
+if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',function(e){if(e.data==='pump')pump();if(e.data==='synced'){var since=Date.now()-5000;dbAll(function(items){reconcile(items,since);sync()})}});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+function boot(){dbOpen(function(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}S.pin=LS.get('pin','');S.who=LS.get('who','');var c=LS.get('session',null);if(S.pin&&S.who&&c)start(c);else showPin()})}
 boot();
 </script>
 </body>
